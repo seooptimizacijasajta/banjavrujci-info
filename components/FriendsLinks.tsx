@@ -1,5 +1,4 @@
 const BANNERS = [
-  { href: "http://www.banjesrbije.biz", src: "/baneri/banje-srbije.gif", alt: "Banje Srbije - Turistički portal banja u Srbiji" },
   { href: "http://www.tara-apartmani.com", src: "/baneri/tara-apartmani.jpg", alt: "Tara apartmani" },
   { href: "/", src: "/baneri/banja-vrujci468x60.jpg", alt: "Banja Vrujci" },
   { href: "https://onlinepozivnice.rs/", src: "/baneri/online-pozivnice.webp", alt: "Online pozivnice za rođendane" }
@@ -79,13 +78,7 @@ export default function FriendsLinks() {
 
       <p>{A("http://www.turizam.autentik.net/", "Turizam u Jagodini, Ćupriji i Paraćinu")} - Turizam u Jagodini, Ćupriji i Paraćinu - Restorani - Kafane - Hoteli - Smeštaj - Sobe - Apartmani</p>
 
-      <p>{A("https://www.sokobanja.net", "Soko Banja")} - Apartmani Smeštaj Sobe Nekretnine Vesti Zabava</p>
 
-      <p>{A("https://www.sokobanja-apartmani.com", "sokobanja-apartmani.com")} - apartmani u Soko Banji</p>
-
-      <p>{A("https://www.sokobanja.travel/", "Sokobanja")} - Turistički vodič kroz banju</p>
-
-      <p>{A("https://www.sokobanja.com/", "Soko banja")} - portal banje</p>
     </div>
   );
 }

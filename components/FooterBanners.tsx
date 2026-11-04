@@ -10,10 +10,7 @@ const BANNERS: Banner[] = [
   { src: "/baneri/banja-vrujci-kosenje-dvorista.jpg", href: "https://www.banjavrujci.info/banja-vrujci-odrzavanje-dvorista", alt: "Košenje i uređenje dvorišta Banja Vrujci" },
   { src: "/baneri/lumi-pocetna.webp", href: "https://www.banjavrujci.info/lumi-profesionalno-pranje-susenje-i-peglanje-vesa", alt: "Lumi — profesionalno pranje, sušenje i peglanje veša" },
   { src: "/baneri/optimizacija_sajta.gif", href: "https://www.optimizacijasajta.org", alt: "Optimizacija sajta" },
-  { src: "/baneri/bs100x50.jpg", href: "http://www.banjesrbije.biz", alt: "Banje Srbije" },
   { src: "/baneri/mionica_100x50.png", href: "http://www.mionica.eu", alt: "Mionica" },
-  { src: "/baneri/sokobanja.png", href: "https://www.sokobanja.travel/", alt: "Sokobanja" },
-  { src: "/baneri/sokobanjanet.gif.png", href: "https://www.sokobanja.net", alt: "Soko Banja" },
   { src: "/baneri/linkovi_logo_100x50.gif.png", href: "http://www.linkovi.in.rs", alt: "Linkovi" }
 ];
 
