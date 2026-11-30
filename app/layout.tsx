@@ -1,5 +1,5 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "./actions/auth";
@@ -38,9 +38,23 @@ export async function generateMetadata(): Promise<Metadata> {
       alternateLocale: (["sr", "en", "de"] as const).filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       images: [{ url: img, width: 1200, height: 630, alt: t.common.siteTitle }]
     },
-    twitter: { card: "summary_large_image", title: t.common.siteTitle, description: t.common.siteDescription, images: [img] }
+    twitter: { card: "summary_large_image", title: t.common.siteTitle, description: t.common.siteDescription, images: [img] },
+    manifest: "/site.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" }
+      ],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }]
+    }
   };
 }
+
+export const viewport: Viewport = {
+  themeColor: "#159e8c"
+};
 
 function shortLabel(title: string) {
   let t = title.replace(/^Banja Vrujci\s*/i, "").replace(/\s*[-–,].*$/, "").trim();
