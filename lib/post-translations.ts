@@ -1,0 +1,31 @@
+import { createClient } from "@/lib/supabase/server";
+import type { Locale } from "@/lib/locale-path";
+
+const FIELDS = ["title", "excerpt", "content", "meta_title", "meta_description"] as const;
+
+/** Merge blog-post translations (post_translations, keyed by uuid). Missing fields fall back to Serbian. */
+export async function localizePosts<T extends { id: string }>(rows: T[] | null | undefined, locale: Locale): Promise<T[]> {
+  const list = rows || [];
+  if (locale === "sr" || list.length === 0) return list;
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("post_translations")
+    .select("post_id,title,excerpt,content,meta_title,meta_description")
+    .eq("locale", locale)
+    .in("post_id", list.map((r) => r.id));
+  const map: Record<string, any> = {};
+  (data || []).forEach((t: any) => { map[t.post_id] = t; });
+  return list.map((r: any) => {
+    const tr = map[r.id];
+    if (!tr) return r;
+    const o: any = { ...r };
+    for (const k of FIELDS) { if (tr[k] != null && tr[k] !== "") o[k] = tr[k]; }
+    return o;
+  });
+}
+
+export async function localizePost<T extends { id: string }>(row: T | null | undefined, locale: Locale): Promise<T | null | undefined> {
+  if (locale === "sr" || !row) return row;
+  const [r] = await localizePosts([row as any], locale);
+  return (r as T) ?? row;
+}

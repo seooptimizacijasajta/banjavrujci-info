@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Locale } from "@/lib/locale-path";
 
-type EntityType = "listing" | "page";
+type EntityType = "listing" | "page" | "event";
 const FIELDS = ["title", "excerpt", "description", "content", "meta_title", "meta_description"] as const;
 
 async function fetchMap(entityType: EntityType, ids: number[], locale: Locale) {

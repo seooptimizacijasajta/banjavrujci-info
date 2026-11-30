@@ -2,13 +2,16 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import Sidebar from "@/components/Sidebar";
 import { getLocale, getDict, localeHref } from "@/lib/i18n";
-import { localeUrl } from "@/lib/seo";
+import { localeUrl, buildMeta } from "@/lib/seo";
+import { localizePosts } from "@/lib/post-translations";
 
 export const dynamic = "force-dynamic";
-export const metadata = {
-  title: "Blog — Banja Vrujci",
-  description: "Blog o Banji Vrujci: članci, vodiči i priče o banji, okolini, manastirima i banjskom turizmu u Srbiji."
-};
+
+export async function generateMetadata() {
+  const locale = getLocale();
+  const t = getDict(locale);
+  return buildMeta({ title: `${t.nav.blog} — Banja Vrujci`, description: t.common.blogPodnaslov, basePath: "/blog", locale });
+}
 
 const LOCALE_TAG: Record<string, string> = { sr: "sr-RS", en: "en-GB", de: "de-DE" };
 const PER_PAGE = 12;
@@ -32,10 +35,11 @@ export default async function BlogList({ searchParams }: { searchParams: { tema?
   const page = Math.max(1, parseInt(searchParams.strana || "1", 10) || 1);
 
   const supabase = createClient();
-  let query = supabase.from("posts").select("slug,title,excerpt,published_at,cover_url", { count: "exact" }).eq("status", "published");
+  let query = supabase.from("posts").select("id,slug,title,excerpt,published_at,cover_url", { count: "exact" }).eq("status", "published");
   if (activeCat !== "sve") query = query.eq("category", activeCat);
   const from = (page - 1) * PER_PAGE;
-  const { data: posts, count } = await query.order("published_at", { ascending: false }).range(from, from + PER_PAGE - 1);
+  const { data: postsRaw, count } = await query.order("published_at", { ascending: false }).range(from, from + PER_PAGE - 1);
+  const posts = await localizePosts(postsRaw, locale);
   const totalPages = Math.max(1, Math.ceil((count || 0) / PER_PAGE));
 
   const fmt = (d: string | null) => d ? new Date(d).toLocaleDateString(tag, { year: "numeric", month: "long", day: "numeric" }) : "";

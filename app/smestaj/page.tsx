@@ -5,10 +5,22 @@ import ListingMap from "@/components/ListingMap";
 import Sidebar from "@/components/Sidebar";
 import { getLocale, getDict, localeHref } from "@/lib/i18n";
 import { localizeRows } from "@/lib/translations";
-export const metadata = {
-  title: "Smeštaj u Banji Vrujci — apartmani, vile, sobe, hoteli",
-  description: "Ponuda smeštaja u Banji Vrujci: apartmani, vile, sobe, kuće, bungalovi, hoteli i privatni smeštaj."
-};
+import { buildMeta } from "@/lib/seo";
+
+export async function generateMetadata() {
+  const locale = getLocale();
+  const title = locale === "en"
+    ? "Accommodation in Banja Vrujci — apartments, villas, rooms, hotels"
+    : locale === "de"
+    ? "Unterkünfte in Banja Vrujci — Apartments, Villen, Zimmer, Hotels"
+    : "Smeštaj u Banji Vrujci — apartmani, vile, sobe, hoteli";
+  const description = locale === "en"
+    ? "Accommodation offer in Banja Vrujci: apartments, villas, rooms, houses, cabins, hotels and private accommodation."
+    : locale === "de"
+    ? "Unterkunftsangebot in Banja Vrujci: Apartments, Villen, Zimmer, Häuser, Blockhütten, Hotels und Privatunterkünfte."
+    : "Ponuda smeštaja u Banji Vrujci: apartmani, vile, sobe, kuće, bungalovi, hoteli i privatni smeštaj.";
+  return buildMeta({ title, description, basePath: "/smestaj", locale });
+}
 const CAT_TITLES: Record<string,string> = {
   apartmani:"Apartmani", vile:"Vile", sobe:"Sobe", kuce:"Kuće za odmor", bungalovi:"Brvnare i bungalovi",
   vikendice:"Vikendice", "privatni-smestaj":"Privatni smeštaj", hoteli:"Hoteli", konaci:"Konaci", "odmor-na-selu":"Odmor na selu"

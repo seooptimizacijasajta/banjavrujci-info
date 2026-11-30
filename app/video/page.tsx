@@ -3,8 +3,17 @@ import { createClient } from "@/lib/supabase/server";
 import VideoGallery from "@/components/VideoGallery";
 import Sidebar from "@/components/Sidebar";
 import { getDict, getLocale, localeHref } from "@/lib/i18n";
+import { buildMeta } from "@/lib/seo";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Video — Banja Vrujci", description: "Video snimci i shorts iz Banje Vrujci — bazeni, smeštaj, priroda i okolina." };
+export async function generateMetadata() {
+  const locale = getLocale();
+  const description = locale === "en"
+    ? "Videos and shorts from Banja Vrujci — pools, accommodation, nature and surroundings."
+    : locale === "de"
+    ? "Videos und Shorts aus Banja Vrujci — Becken, Unterkünfte, Natur und Umgebung."
+    : "Video snimci i shorts iz Banje Vrujci — bazeni, smeštaj, priroda i okolina.";
+  return buildMeta({ title: "Video — Banja Vrujci", description, basePath: "/video", locale });
+}
 function shuffle<T>(a: T[]): T[] { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 export default async function VideoPage() {
   const locale = getLocale();

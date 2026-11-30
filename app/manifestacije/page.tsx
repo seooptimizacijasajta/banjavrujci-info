@@ -2,13 +2,21 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import Sidebar from "@/components/Sidebar";
 import { getLocale, getDict, localeHref } from "@/lib/i18n";
-import { localeUrl } from "@/lib/seo";
+import { localeUrl, buildMeta } from "@/lib/seo";
+import { localizeRows } from "@/lib/translations";
 
 export const dynamic = "force-dynamic";
-export const metadata = {
-  title: "Manifestacije i događaji — Banja Vrujci",
-  description: "Kalendar manifestacija i događaja u Banji Vrujci i okolini: Kosidba na Rajcu, Dani belog narcisa, Mišićevi dani, Tešnjarske večeri i drugo."
-};
+
+export async function generateMetadata() {
+  const locale = getLocale();
+  const t = getDict(locale);
+  const desc = locale === "en"
+    ? "Calendar of events in and around Banja Vrujci: Mowing on Rajac, Days of the White Narcissus, Mišić Days, Tešnjar Evenings and more."
+    : locale === "de"
+    ? "Veranstaltungskalender in und um Banja Vrujci: Mähen auf dem Rajac, Tage der Weißen Narzisse, Mišić-Tage, Tešnjar-Abende und mehr."
+    : "Kalendar manifestacija i događaja u Banji Vrujci i okolini: Kosidba na Rajcu, Dani belog narcisa, Mišićevi dani, Tešnjarske večeri i drugo.";
+  return buildMeta({ title: `${t.nav.manifestacije} — Banja Vrujci`, description: desc, basePath: "/manifestacije", locale });
+}
 
 const LOCALE_TAG: Record<string, string> = { sr: "sr-RS", en: "en-GB", de: "de-DE" };
 const MONTHS_SR = ["jan","feb","mar","apr","maj","jun","jul","avg","sep","okt","nov","dec"];
@@ -20,11 +28,11 @@ export default async function Manifestacije() {
   const tag = LOCALE_TAG[locale] || "sr-RS";
   const supabase = createClient();
   const today = new Date().toISOString().slice(0, 10);
-  const { data: events } = await supabase
-    .from("events").select("slug,title,location,description,start_date,end_date,url,image_url")
+  const { data: eventsRaw } = await supabase
+    .from("events").select("id,slug,title,location,description,start_date,end_date,url,image_url")
     .eq("status", "published").order("start_date", { ascending: true });
 
-  const all = events || [];
+  const all = await localizeRows("event", eventsRaw || [], locale);
   const isPast = (e: any) => (e.end_date || e.start_date) < today;
   const upcoming = all.filter((e) => !isPast(e));
   const past = all.filter(isPast).reverse();

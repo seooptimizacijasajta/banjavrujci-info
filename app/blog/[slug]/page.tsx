@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import Sidebar from "@/components/Sidebar";
 import { getLocale, getDict, localeHref } from "@/lib/i18n";
 import { SITE_URL, localeUrl, buildMeta } from "@/lib/seo";
+import { localizePost, localizePosts } from "@/lib/post-translations";
 
 export const dynamic = "force-dynamic";
 const LOCALE_TAG: Record<string, string> = { sr: "sr-RS", en: "en-GB", de: "de-DE" };
@@ -12,18 +13,21 @@ const LOCALE_TAG: Record<string, string> = { sr: "sr-RS", en: "en-GB", de: "de-D
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const locale = getLocale();
   const supabase = createClient();
-  const { data } = await supabase.from("posts").select("title,excerpt,cover_url").eq("slug", params.slug).eq("status", "published").single();
-  if (!data) return { title: "Blog — Banja Vrujci" };
-  return buildMeta({ title: `${data.title} — Blog`, description: data.excerpt || undefined, basePath: `/blog/${params.slug}`, locale, image: data.cover_url, type: "article" });
+  const { data: raw } = await supabase.from("posts").select("id,title,excerpt,cover_url,meta_title,meta_description").eq("slug", params.slug).eq("status", "published").single();
+  if (!raw) return { title: "Blog — Banja Vrujci" };
+  const data: any = await localizePost(raw, locale);
+  return buildMeta({ title: data.meta_title || `${data.title} — Blog`, description: data.meta_description || data.excerpt || undefined, basePath: `/blog/${params.slug}`, locale, image: data.cover_url, type: "article" });
 }
 
 export default async function BlogPost({ params }: { params: { slug: string } }) {
   const locale = getLocale();
   const t = getDict(locale);
   const supabase = createClient();
-  const { data: post } = await supabase.from("posts").select("*").eq("slug", params.slug).eq("status", "published").single();
-  if (!post) notFound();
-  const { data: more } = await supabase.from("posts").select("slug,title,published_at").eq("status", "published").neq("slug", params.slug).order("published_at", { ascending: false }).limit(6);
+  const { data: postRaw } = await supabase.from("posts").select("*").eq("slug", params.slug).eq("status", "published").single();
+  if (!postRaw) notFound();
+  const post: any = await localizePost(postRaw, locale);
+  const { data: moreRaw } = await supabase.from("posts").select("id,slug,title,published_at").eq("status", "published").neq("slug", params.slug).order("published_at", { ascending: false }).limit(6);
+  const more = await localizePosts(moreRaw, locale);
   const fmt = (d: string | null) => d ? new Date(d).toLocaleDateString(LOCALE_TAG[locale] || "sr-RS", { year: "numeric", month: "long", day: "numeric" }) : "";
 
   return (
