@@ -7,7 +7,7 @@ Prototip Faze 1: nalozi/uloge, modul Smeštaj (dodavanje → odobravanje), javne
 npm install
 npm run dev
 ```
-Otvori http://localhost:3000
+Otvori https://www.banjavrujci.info
 
 `.env.local` je već popunjen (Supabase URL + publishable key za projekat `banjavrujci-info`).
 
