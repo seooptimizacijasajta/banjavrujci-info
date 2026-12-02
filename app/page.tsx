@@ -29,8 +29,11 @@ export default async function Home() {
     .select("id,title,slug,category,excerpt,price_text,promo_tier,image_url,phone,viber")
     .eq("status", "approved");
   const all = await localizeRows("listing", listings || [], locale);
-  const featured = shuffle(all.filter((l: any) => l.promo_tier === "premium"));
-  const rest = shuffle(all.filter((l: any) => l.promo_tier === "none"));
+  // "Izdvojeni" (promo_tier = "featured") uvek idu u prva 2 reda spiska (3-kol. mreža = 6 kartica),
+  // nasumičnog redosleda pri svakom učitavanju; ostatak ponude ide za njima, takođe izmešan.
+  const featured = shuffle(all.filter((l: any) => l.promo_tier === "featured"));
+  const rest = shuffle(all.filter((l: any) => l.promo_tier !== "featured"));
+  const listed = [...featured, ...rest];
   return (
     <div className="space-y-10">
       <Hero count={5} />
@@ -38,8 +41,7 @@ export default async function Home() {
       <Izdvojeni />
       <Izdvojeni2 />
       <CategoryRow />
-      {featured.length > 0 && <ListSection title={t.common.preporuceniSmestaj} items={featured} />}
-      {rest.length > 0 && <ListSection title={t.common.smestajUBanji} items={rest} />}
+      {listed.length > 0 && <ListSection title={t.common.smestajUBanji} items={listed} />}
       <div className="text-center"><Link href={localeHref("/smestaj", locale)} className="inline-block bg-brand text-white rounded px-6 py-3 font-semibold hover:bg-brand-dark">{t.common.pogledajSav}</Link></div>
     </div>
   );

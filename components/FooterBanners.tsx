@@ -5,7 +5,8 @@ const BANNERS: Banner[] = [
   { src: "/baneri/Divcibare-Vrujci.jpg", href: "https://www.divcibare.org.rs", alt: "Divčibare" },
   { src: "/baneri/lux-kuca-na-prodaju.jpg", href: "/nekretnine/kuce", alt: "Lux kuća na prodaju u Banji Vrujci" },
   { src: "/baneri/stan-na-prodaju-vila-sunce-baner.jpg", href: "/nekretnine/stanovi", alt: "Stan na prodaju — Vila Sunce" },
-  { src: "/baneri/domacinstvo-lazic-baner1.jpg", href: "https://www.banjavrujci.info/info/privreda/domacinstvo-lazic", alt: "Domaćinstvo Lazić — prodaja domaćih jaja" },
+  // Draft — na zahtev vlasnika sklonjeno sa sajta (prodaja jaja); vrati odkomentarisanjem ako zatreba:
+  // { src: "/baneri/domacinstvo-lazic-baner1.jpg", href: "https://www.banjavrujci.info/info/privreda/domacinstvo-lazic", alt: "Domaćinstvo Lazić — prodaja domaćih jaja" },
   { src: "/baneri/banja-vrujci-vauceri.jpg", href: "https://www.banjavrujci.info/banja-vrujci-vauceri", alt: "Banja Vrujci vaučeri" },
   { src: "/baneri/banja-vrujci-kosenje-dvorista.jpg", href: "https://www.banjavrujci.info/banja-vrujci-odrzavanje-dvorista", alt: "Košenje i uređenje dvorišta Banja Vrujci" },
   { src: "/baneri/lumi-pocetna.webp", href: "https://www.banjavrujci.info/lumi-profesionalno-pranje-susenje-i-peglanje-vesa", alt: "Lumi — profesionalno pranje, sušenje i peglanje veša" },

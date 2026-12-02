@@ -7,6 +7,9 @@ import { getLocale, getDict, localeHref } from "@/lib/i18n";
 import { localizeRows } from "@/lib/translations";
 import { buildMeta } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+function shuffle<T>(a: T[]): T[] { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+
 export async function generateMetadata() {
   const locale = getLocale();
   const title = locale === "en"
@@ -32,11 +35,17 @@ export default async function Smestaj() {
   const catTitle = (c: string) => (t.cats as Record<string,string>)[c] ?? CAT_TITLES[c] ?? c;
   const supabase = createClient();
   const { data: listingsRaw } = await supabase
-    .from("listings").select("id,title,slug,category,excerpt,image_url,price_text,latitude,longitude,phone,viber")
+    .from("listings").select("id,title,slug,category,excerpt,image_url,price_text,latitude,longitude,phone,viber,promo_tier")
     .eq("status","approved");
   const listings = await localizeRows("listing", listingsRaw || [], locale);
   const byCat: Record<string, any[]> = {};
   (listings||[]).forEach((l:any)=>{ (byCat[l.category] ||= []).push(l); });
+  // Unutar svake kategorije: izdvojeni (featured) prvi, nasumično izmešani; zatim ostali, takođe izmešani.
+  for (const c of Object.keys(byCat)) {
+    const f = shuffle(byCat[c].filter((l:any)=>l.promo_tier==="featured"));
+    const r = shuffle(byCat[c].filter((l:any)=>l.promo_tier!=="featured"));
+    byCat[c] = [...f, ...r];
+  }
   const cats = ORDER.filter(c=>byCat[c]?.length);
   const markers = (listings||[]).filter((l:any)=>l.latitude&&l.longitude).map((l:any)=>({lat:l.latitude,lng:l.longitude,title:l.title,href:localeHref(`/smestaj/${l.slug}`, locale)}));
   return (
