@@ -47,6 +47,8 @@ export default async function Smestaj() {
     byCat[c] = [...f, ...r];
   }
   const cats = ORDER.filter(c=>byCat[c]?.length);
+  // "Izdvojeni" (featured) blok u prva 2 reda, izmešan pri svakom učitavanju (kao na naslovnoj).
+  const featured = shuffle((listings||[]).filter((l:any)=>l.promo_tier==="featured"));
   const markers = (listings||[]).filter((l:any)=>l.latitude&&l.longitude).map((l:any)=>({lat:l.latitude,lng:l.longitude,title:l.title,href:localeHref(`/smestaj/${l.slug}`, locale)}));
   return (
     <div className="grid lg:grid-cols-[1fr_320px] gap-8 py-6">
@@ -56,6 +58,12 @@ export default async function Smestaj() {
         <p className="text-slate-600 mb-6">{t.listing.smestajSubtitle.replace("{n}", String(listings?.length || 0))}</p>
         {markers.length>0 && (<div className="mb-8"><h2 className="text-xl font-bold mb-3">{t.listing.smestajNaMapi}</h2><ListingMap markers={markers} zoom={14} height="420px" /></div>)}
         {cats.length===0 && <p className="text-slate-600">{t.listing.nemaObjavljenih}</p>}
+        {featured.length>0 && (
+          <section className="mb-10">
+            <h2 className="text-2xl font-bold mb-4">{t.common.izdvajamoZaVas}</h2>
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{featured.map((l:any)=> <Card key={"feat-"+l.id} l={l} />)}</div>
+          </section>
+        )}
         <div className="space-y-10">
           {cats.map((c)=>(
             <section key={c}>

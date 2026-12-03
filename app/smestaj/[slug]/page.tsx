@@ -16,6 +16,9 @@ import { localizeRow, localizeRows } from "@/lib/translations";
 import { autoLink } from "@/lib/autolink";
 import { SITE_URL, localeUrl, buildMeta } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+function shuffle<T>(a: T[]): T[] { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+
 const CAT_TITLES: Record<string,string> = {
   apartmani:"Apartmani", vile:"Vile", sobe:"Sobe", kuce:"Kuće za odmor", bungalovi:"Brvnare i bungalovi",
   vikendice:"Vikendice", "privatni-smestaj":"Privatni smeštaj", hoteli:"Hoteli", konaci:"Konaci", "odmor-na-selu":"Odmor na selu"
@@ -74,8 +77,10 @@ export default async function SmestajSlug({ params, searchParams }: { params: { 
 
   if (CATS.includes(params.slug)) {
     const { data: itemsRaw } = await supabase.from("listings")
-      .select("id,title,slug,category,excerpt,image_url,price_text,phone,viber").eq("status","approved").eq("category", params.slug);
-    const items = await localizeRows("listing", itemsRaw as any[], locale);
+      .select("id,title,slug,category,excerpt,image_url,price_text,phone,viber,promo_tier").eq("status","approved").eq("category", params.slug);
+    const items0 = await localizeRows("listing", itemsRaw as any[], locale);
+    // Izdvojeni (featured) prvi, izmešani pri svakom učitavanju; zatim ostali, takođe izmešani.
+    const items = [...shuffle((items0||[]).filter((l:any)=>l.promo_tier==="featured")), ...shuffle((items0||[]).filter((l:any)=>l.promo_tier!=="featured"))];
     return (
       <div className="grid lg:grid-cols-[1fr_320px] gap-8 py-6">
         <div>
