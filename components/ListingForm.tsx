@@ -51,9 +51,9 @@ export default function ListingForm({ action, err }: { action: (fd: FormData) =>
         <input name="excerpt" className="w-full border rounded px-3 py-2" maxLength={200} />
       </div>
       <div>
-        <label className="block text-sm font-semibold mb-1">Detaljan opis * (min 700 reči)</label>
+        <label className="block text-sm font-semibold mb-1">Detaljan opis * (min 300 reči)</label>
         <textarea name="description" required rows={12} onChange={(e) => setWords(e.target.value.trim().split(/\s+/).filter(Boolean).length)} className="w-full border rounded px-3 py-2" />
-        <p className={"text-xs mt-1 " + (words >= 700 ? "text-green-700" : "text-red-600")}>Reči: {words} / 700</p>
+        <p className={"text-xs mt-1 " + (words >= 300 ? "text-green-700" : "text-red-600")}>Reči: {words} / 300</p>
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div><label className="block text-sm font-semibold mb-1">Cena (tekst)</label><input name="price_text" placeholder="npr. od 3.000 RSD / noć" className="w-full border rounded px-3 py-2" /></div>

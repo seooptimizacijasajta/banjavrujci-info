@@ -106,7 +106,8 @@ export default async function SmestajSlug({ params, searchParams }: { params: { 
   const bookedDays = (av || []).map((a: any) => a.day);
   const { data: relRaw } = await supabase.from("listings").select("id,title,slug,category,excerpt,image_url,price_text,phone,viber").eq("status","approved").eq("category", l.category).neq("slug", params.slug).limit(10);
   const related = await localizeRows("listing", (relRaw||[]).sort(()=>Math.random()-0.5).slice(0,3), locale);
-  const gallery = galleryImages(params.slug);
+  const { data: dbImgs } = await supabase.from("listing_images").select("url,sort_order").eq("listing_id", l.id).order("sort_order");
+  const gallery = Array.from(new Set([...(dbImgs || []).map((x: any) => x.url).filter(Boolean), ...galleryImages(params.slug)]));
   const wa = waNumber(l.phone || "");
   const wa2 = waNumber(l.viber || "");
   const contacts = [

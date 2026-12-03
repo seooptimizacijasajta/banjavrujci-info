@@ -27,8 +27,8 @@ export async function createListing(formData: FormData) {
   const images = String(formData.get("images") || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
   const videos = String(formData.get("videos") || "").split(/\n+/).map(s => s.trim()).filter(Boolean).slice(0, 3);
 
-  if (wordCount(description) < 700) {
-    redirect("/nalog/smestaj/novi?err=" + encodeURIComponent("Opis mora imati najmanje 700 reči (trenutno " + wordCount(description) + ")."));
+  if (wordCount(description) < 300) {
+    redirect("/nalog/smestaj/novi?err=" + encodeURIComponent("Opis mora imati najmanje 300 reči (trenutno " + wordCount(description) + ")."));
   }
 
   const slug = slugify(title) + "-" + Math.random().toString(36).slice(2, 6);

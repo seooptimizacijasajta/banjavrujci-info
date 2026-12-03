@@ -13,6 +13,9 @@ export default async function Admin() {
   const { data: pendingReviews } = await supabase.from("reviews").select("id,rating,comment,listing_id,listings(title)").eq("status","pending").order("created_at");
   return (
     <div>
+      <div className="mb-6 flex flex-wrap gap-3">
+        <a href="/admin/smestaj" className="bg-brand text-white rounded px-4 py-2 text-sm font-semibold hover:bg-brand-dark">Upravljanje smeštajem (izmena, slike, status…)</a>
+      </div>
       <h1 className="text-2xl font-bold mb-5">Objekti na čekanju</h1>
       {(!pending || pending.length===0) && <p className="text-slate-600">Nema objekata na čekanju.</p>}
       <div className="space-y-3">

@@ -3,6 +3,8 @@ const nextConfig = {
   // Kompajlacija je uspešna; ne dozvoli da type/lint upozorenja obore produkcijski build.
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },
+  // Dozvoli upload većih fotki kroz server akcije (podrazumevano je samo 1MB).
+  experimental: { serverActions: { bodySizeLimit: "15mb" } },
   images: {
     // Automatska konverzija u AVIF pa WebP (Next/Vercel optimizacija) za sve slike kroz next/image.
     formats: ['image/avif', 'image/webp'],
