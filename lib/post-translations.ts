@@ -29,3 +29,17 @@ export async function localizePost<T extends { id: string }>(row: T | null | und
   const [r] = await localizePosts([row as any], locale);
   return (r as T) ?? row;
 }
+
+/** True ako je telo (content) ovog posta stvarno prevedeno na dati jezik (>=200 znakova).
+ *  Za SR je uvek true. Koristi se da neprevedene EN/DE strane dobiju noindex. */
+export async function postBodyTranslated(postId: string, locale: Locale): Promise<boolean> {
+  if (locale === "sr") return true;
+  const supabase = createClient();
+  const { data } = await supabase
+    .from("post_translations")
+    .select("content")
+    .eq("post_id", postId)
+    .eq("locale", locale)
+    .maybeSingle();
+  return !!(data?.content && data.content.length >= 200);
+}
