@@ -147,6 +147,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <ul className="space-y-2">
                 <li><a href={lh("/info")} className="hover:text-white">{t.nav.info}</a></li>
                 <li><a href={lh("/kontakt")} className="hover:text-white">{t.nav.kontakt}</a></li>
+                <li><a href={lh("/istakni-smestaj")} className="hover:text-white">{locale === "en" ? "Advertise with us" : locale === "de" ? "Werben Sie bei uns" : "Istakni smeštaj"}</a></li>
                 <li><a href={lh("/oglasi")} className="hover:text-white">Oglasi</a></li>
                 <li><a href={lh("/prijatelji-portala")} className="hover:text-white">Prijatelji portala</a></li>
                 <li><a href={lh("/uslovi-koriscenja")} className="hover:text-white">Uslovi korišćenja</a></li>

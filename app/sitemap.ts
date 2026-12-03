@@ -5,7 +5,7 @@ import { localeUrl } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 
 const CATS = ["apartmani", "vile", "privatni-smestaj", "sobe", "bungalovi", "vikendice", "konaci", "hoteli", "odmor-na-selu"];
-const STATIC = ["/", "/smestaj", "/nekretnine", "/galerija", "/video", "/blog", "/manifestacije", "/info", "/kontakt", "/banja-vrujci"];
+const STATIC = ["/", "/smestaj", "/nekretnine", "/galerija", "/video", "/blog", "/manifestacije", "/info", "/kontakt", "/banja-vrujci", "/istakni-smestaj"];
 
 function entry(basePath: string, lastModified?: string | null): MetadataRoute.Sitemap[number] {
   return {
