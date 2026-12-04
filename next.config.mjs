@@ -21,6 +21,10 @@ const nextConfig = {
         destination: 'https://banjavrujci.info/blog/:path*',
         permanent: true
       },
+      // Stara struktura smeštaja /smestaj/<kategorija>/<slug> -> nova ravna /smestaj/<slug>.
+      { source: '/smestaj/:cat/:slug', destination: '/smestaj/:slug', permanent: true },
+      // Engleski smeštaj (zasebna WP instalacija) /english/smestaj/<kat>/<slug> -> /en/smestaj/<slug>.
+      { source: '/english/smestaj/:cat/:slug', destination: '/en/smestaj/:slug', permanent: true },
       // Stara /english sekcija -> novi /en prefiks.
       { source: '/english', destination: '/en', permanent: true },
       { source: '/english/:path*', destination: '/en/:path*', permanent: true }

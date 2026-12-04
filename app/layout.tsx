@@ -40,6 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: { card: "summary_large_image", title: t.common.siteTitle, description: t.common.siteDescription, images: [img] },
     manifest: "/site.webmanifest",
+    verification: { google: "Ma08lwvQT7iByBPyyq3cH8gcGCvkIRnfG2peMYQIwqE" },
     icons: {
       icon: [
         { url: "/favicon.ico", sizes: "any" },
