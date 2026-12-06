@@ -10,13 +10,15 @@ export default async function Sidebar() {
   const locale = getLocale();
   const t = getDict(locale);
   const supabase = createClient();
+  const sidebarTitle = locale === "en" ? "Discover accommodation" : locale === "de" ? "Unterkünfte entdecken" : "Otkrijte smeštaj";
+  // Sidebar prikazuje DRUGE (ne-featured) objekte, izmešane pri svakom učitavanju — da i ostatak ponude dobije vidljivost.
   const { data: feat } = await supabase.from("listings")
-    .select("id,slug,title,category,image_url").eq("status","approved").eq("promo_tier","featured");
-  const shuffled = await localizeRows("listing", (feat || []).sort(() => Math.random() - 0.5).slice(0, 9), locale);
+    .select("id,slug,title,category,image_url").eq("status","approved").neq("promo_tier","featured");
+  const shuffled = await localizeRows("listing", (feat || []).sort(() => Math.random() - 0.5).slice(0, 6), locale);
   return (
     <aside className="space-y-6">
       <div className="bg-white rounded-xl shadow-sm p-4">
-        <h3 className="font-bold mb-3">{t.common.izdvojeniSmestaj}</h3>
+        <h3 className="font-bold mb-3">{sidebarTitle}</h3>
         <div className="space-y-3">
           {shuffled.map((l: any) => (
             <Link key={l.slug} href={localeHref(`/smestaj/${l.slug}`, locale)} className="flex gap-3 items-center group">
