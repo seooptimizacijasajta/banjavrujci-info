@@ -34,7 +34,7 @@ export default async function Sidebar() {
       </div>
       <Link href={localeHref("/kontakt", locale)} className="block bg-brand text-white rounded-xl p-4 text-center font-semibold hover:bg-brand-dark">{t.common.kontakt}</Link>
       <div className="text-[11px] text-slate-400 leading-relaxed">
-        <a href="https://www.optimizacija-sajta.com/" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">SEO optimizacija sajta</a>
+        <a href="https://www.optimizacijasajta.org/" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">SEO optimizacija sajta</a>
         {" "}
         <a href="https://www.banjavrujci.eu/" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">banjavrujci.eu</a>
         {" · "}
@@ -43,6 +43,10 @@ export default async function Sidebar() {
         <a href="https://www.banja-vrujci.org/" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">apartmani u Banji Vrujci</a>
         {" · "}
         <a href="https://www.banja-vrujci.co.rs/" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">Banja Vrujci</a>
+        {" · "}
+        <a href="https://www.vrujci.org/" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">Banja Vrujci smeštaj</a>
+        {" · "}
+        <a href="https://www.banjavrujci.biz/" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">Banja Vrujci apartmani</a>
       </div>
     </aside>
   );
