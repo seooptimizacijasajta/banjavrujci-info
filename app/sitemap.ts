@@ -12,7 +12,7 @@ function entry(basePath: string, lastModified?: string | null): MetadataRoute.Si
     url: localeUrl(basePath, "sr"),
     lastModified: lastModified ? new Date(lastModified) : new Date(),
     changeFrequency: "weekly",
-    alternates: { languages: { "sr-RS": localeUrl(basePath, "sr"), en: localeUrl(basePath, "en"), de: localeUrl(basePath, "de") } }
+    alternates: { languages: { "sr-RS": localeUrl(basePath, "sr"), en: localeUrl(basePath, "en"), de: localeUrl(basePath, "de"), "x-default": localeUrl(basePath, "sr") } }
   };
 }
 

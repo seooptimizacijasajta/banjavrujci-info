@@ -10,6 +10,7 @@ import Weather from "@/components/Weather";
 import FooterBanners from "@/components/FooterBanners";
 import FooterSocial from "@/components/FooterSocial";
 import { getLocale, getDict, localeHref } from "@/lib/i18n";
+import { localizeRows } from "@/lib/translations";
 import { SITE_URL, localeUrl, hreflangAlternates, absUrl, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const OG_LOCALE: Record<string, string> = { sr: "sr_RS", en: "en_US", de: "de_DE" };
@@ -78,7 +79,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     const { data } = await supabase.from("profiles").select("role").eq("id", user.id).single();
     role = data?.role ?? null;
   }
-  const { data: pages } = await supabase.from("pages").select("slug,title,parent_slug,sort_order").eq("status","published").order("sort_order");
+  const { data: pagesRaw } = await supabase.from("pages").select("id,slug,title,parent_slug,sort_order").eq("status","published").order("sort_order");
+  const pages = await localizeRows("page", pagesRaw as any, locale);
   const kids = (slug: string) => (pages || []).filter((p: any) => p.parent_slug === slug).map((p: any) => ({ label: shortLabel(p.title), href: lh(`/${p.slug}`) }));
 
   const menu = [
@@ -148,10 +150,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <ul className="space-y-2">
                 <li><a href={lh("/info")} className="hover:text-white">{t.nav.info}</a></li>
                 <li><a href={lh("/kontakt")} className="hover:text-white">{t.nav.kontakt}</a></li>
-                <li><a href={lh("/istakni-smestaj")} className="hover:text-white">{locale === "en" ? "Advertise with us" : locale === "de" ? "Werben Sie bei uns" : "Istakni smeštaj"}</a></li>
-                <li><a href={lh("/oglasi")} className="hover:text-white">Oglasi</a></li>
-                <li><a href={lh("/prijatelji-portala")} className="hover:text-white">Prijatelji portala</a></li>
-                <li><a href={lh("/uslovi-koriscenja")} className="hover:text-white">Uslovi korišćenja</a></li>
+                <li><a href={lh("/istakni-smestaj")} className="hover:text-white">{t.footer.istakniSmestaj}</a></li>
+                <li><a href={lh("/oglasi")} className="hover:text-white">{t.footer.oglasi}</a></li>
+                <li><a href={lh("/prijatelji-portala")} className="hover:text-white">{t.footer.prijateljiPortala}</a></li>
+                <li><a href={lh("/uslovi-koriscenja")} className="hover:text-white">{t.footer.usloviKoriscenja}</a></li>
               </ul>
             </div>
           </div>

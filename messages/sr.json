@@ -40,7 +40,11 @@
     "tagline": "Vaš vodič kroz Banju Vrujci — smeštaj, bazeni, priroda, događaji i sve informacije na jednom mestu.",
     "trust": "Turistički portal Banje Vrujci — pouzdane i proverene informacije o banji, smeštaju i okolini.",
     "telefon": "Telefon",
-    "svaPrava": "Sva prava zadržana."
+    "svaPrava": "Sva prava zadržana.",
+    "istakniSmestaj": "Istakni smeštaj",
+    "oglasi": "Oglasi",
+    "prijateljiPortala": "Prijatelji portala",
+    "usloviKoriscenja": "Uslovi korišćenja"
   },
   "common": {
     "preporuceniSmestaj": "Preporučeni smeštaj",
