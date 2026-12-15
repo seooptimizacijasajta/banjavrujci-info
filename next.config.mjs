@@ -14,6 +14,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Vercel-ov .vercel.app poddomen -> glavni domen (da se ne indeksira duplikat, kanonski je www).
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'banjavrujci-info.vercel.app' }],
+        destination: 'https://www.banjavrujci.info/:path*',
+        permanent: true
+      },
       // Stari poddomen bloga -> novi blog (fira kad blog.banjavrujci.info bude uperen na Vercel).
       {
         source: '/:path*',
