@@ -29,6 +29,22 @@
     "registracija": "Registracija",
     "dodajSmestaj": "Dodaj smeštaj"
   },
+  "seoHome": {
+    "h2": "Banja Vrujci — termalna oaza zapadne Srbije",
+    "p1": "Banja Vrujci je jedna od najtoplijih i najnižih banja u Srbiji, smeštena u dolini reke Toplice između planina Suvobor i Maljen, na svega oko 90 km od Beograda i 30 km od Valjeva. Poznata je po termalnoj vodi temperature 26–28°C, protočnim bazenima i akva parku, kao i po lekovitom blatu koje se vekovima koristi u terapiji reumatskih, kožnih i ginekoloških oboljenja.",
+    "p2": "Na ovom portalu pronaći ćete kompletnu i proverenu ponudu smeštaja u Banji Vrujci — apartmane, vile, sobe, privatni smeštaj, kuće za odmor i bungalove, sa direktnim kontaktima domaćina i bez provizije. Uz svaki objekat idu fotografije, lokacija i telefon, pa lako birate smeštaj po ceni i blizini bazena.",
+    "factsTitle": "Ključne informacije o Banji Vrujci",
+    "facts": [
+      "Lokacija: opština Mionica, Kolubarski okrug — oko 90 km od Beograda i 30 km od Valjeva",
+      "Termalna voda: 26–28°C, izdašnost preko 300 litara u sekundi",
+      "Bazeni: otvoreni i zatvoreni, protočni, uz akva park Terme Vrujci",
+      "Nadmorska visina: 179–252 m — jedna od najnižih banja u Srbiji",
+      "Lekovitost: reumatska, kožna i ginekološka oboljenja, bubrežni i mokraćni putevi",
+      "Smeštaj: apartmani, vile, sobe, kuće i privatni smeštaj za svaki budžet"
+    ],
+    "exploreTitle": "Istražite dalje",
+    "exploreLinks": ["Smeštaj u Banji Vrujci", "Cene smeštaja 2027", "Bazeni i akva park", "Lekovita svojstva banje", "Okolina i izleti", "Kako doći do banje"]
+  },
   "footer": {
     "kontakt": "Kontakt",
     "portal": "Turistički portal Banja Vrujci",

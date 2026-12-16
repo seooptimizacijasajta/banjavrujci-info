@@ -29,6 +29,22 @@
     "registracija": "Registrieren",
     "dodajSmestaj": "Unterkunft hinzufügen"
   },
+  "seoHome": {
+    "h2": "Banja Vrujci — die Thermaloase Westserbiens",
+    "p1": "Banja Vrujci ist einer der wärmsten und am niedrigsten gelegenen Kurorte Serbiens, im Tal des Flusses Toplica zwischen den Bergen Suvobor und Maljen, nur etwa 90 km von Belgrad und 30 km von Valjevo entfernt. Bekannt ist der Ort für sein Thermalwasser von 26–28°C, Durchfluss-Becken und einen Wasserpark sowie für den Heilschlamm, der seit Jahrhunderten bei rheumatischen, Haut- und gynäkologischen Beschwerden eingesetzt wird.",
+    "p2": "Auf diesem Portal finden Sie ein komplettes, geprüftes Unterkunftsangebot in Banja Vrujci — Apartments, Villen, Zimmer, Privatunterkünfte, Ferienhäuser und Bungalows, mit direkten Kontakten der Gastgeber und ohne Provision. Zu jeder Unterkunft gehören Fotos, Lage und Telefonnummer, sodass Sie leicht nach Preis und Nähe zu den Becken wählen können.",
+    "factsTitle": "Wichtige Informationen über Banja Vrujci",
+    "facts": [
+      "Lage: Gemeinde Mionica, Bezirk Kolubara — etwa 90 km von Belgrad und 30 km von Valjevo",
+      "Thermalwasser: 26–28°C, Schüttung über 300 Liter pro Sekunde",
+      "Becken: Frei- und Hallenbäder, Durchfluss, neben dem Wasserpark Terme Vrujci",
+      "Höhe: 179–252 m — einer der am niedrigsten gelegenen Kurorte Serbiens",
+      "Heilwirkung: rheumatische, Haut- und gynäkologische Beschwerden, Nieren und Harnwege",
+      "Unterkunft: Apartments, Villen, Zimmer, Häuser und Privatunterkünfte für jedes Budget"
+    ],
+    "exploreTitle": "Mehr entdecken",
+    "exploreLinks": ["Unterkunft", "Preise 2027", "Becken & Wasserpark", "Heilwirkung", "Umgebung & Ausflüge", "Anfahrt"]
+  },
   "footer": {
     "kontakt": "Kontakt",
     "portal": "Tourismusportal Banja Vrujci",

@@ -29,6 +29,22 @@
     "registracija": "Register",
     "dodajSmestaj": "Add accommodation"
   },
+  "seoHome": {
+    "h2": "Banja Vrujci — the thermal oasis of western Serbia",
+    "p1": "Banja Vrujci is one of the warmest and lowest-lying spa towns in Serbia, set in the valley of the Toplica river between the Suvobor and Maljen mountains, only about 90 km from Belgrade and 30 km from Valjevo. It is known for thermal water of 26–28°C, flow-through pools and a water park, and for the healing mud used for centuries to treat rheumatic, skin and gynaecological conditions.",
+    "p2": "On this portal you will find a complete, verified offer of accommodation in Banja Vrujci — apartments, villas, rooms, private accommodation, holiday houses and cabins, with direct host contacts and no commission. Every listing includes photos, location and a phone number, so you can easily choose by price and distance from the pools.",
+    "factsTitle": "Key facts about Banja Vrujci",
+    "facts": [
+      "Location: Mionica municipality, Kolubara district — about 90 km from Belgrade and 30 km from Valjevo",
+      "Thermal water: 26–28°C, yield of over 300 litres per second",
+      "Pools: open-air and indoor, flow-through, next to the Terme Vrujci water park",
+      "Altitude: 179–252 m — one of the lowest spa towns in Serbia",
+      "Health: rheumatic, skin and gynaecological conditions, kidney and urinary tract",
+      "Accommodation: apartments, villas, rooms, houses and private stays for every budget"
+    ],
+    "exploreTitle": "Explore more",
+    "exploreLinks": ["Accommodation", "Accommodation prices 2027", "Pools & water park", "Healing properties", "Surroundings & trips", "How to get there"]
+  },
   "footer": {
     "kontakt": "Contact",
     "portal": "Banja Vrujci tourism portal",
