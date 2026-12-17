@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import Sidebar from "@/components/Sidebar";
 import { getLocale, getDict, localeHref } from "@/lib/i18n";
 import { SITE_URL, localeUrl, buildMeta } from "@/lib/seo";
-import { localizePost, localizePosts, postBodyTranslated } from "@/lib/post-translations";
+import { localizePost, localizePosts, allPostLocales } from "@/lib/post-translations";
 
 export const dynamic = "force-dynamic";
 const LOCALE_TAG: Record<string, string> = { sr: "sr-RS", en: "en-GB", de: "de-DE" };
@@ -16,9 +16,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const { data: raw } = await supabase.from("posts").select("id,title,excerpt,cover_url").eq("slug", params.slug).eq("status", "published").single();
   if (!raw) return { title: "Blog — Banja Vrujci" };
   const data: any = await localizePost(raw, locale);
-  const meta: any = buildMeta({ title: data.meta_title || `${data.title} — Blog`, description: data.meta_description || data.excerpt || undefined, basePath: `/blog/${params.slug}`, locale, image: data.cover_url, type: "article" });
+  const locales = (await allPostLocales())(raw.id);
+  const meta: any = buildMeta({ title: data.meta_title || `${data.title} — Blog`, description: data.meta_description || data.excerpt || undefined, basePath: `/blog/${params.slug}`, locale, image: data.cover_url, type: "article", locales });
   // Neprevedeni EN/DE članci (telo pada na srpski) -> noindex, da ne prave SEO štetu dok se ne prevedu.
-  if (locale !== "sr" && !(await postBodyTranslated(raw.id, locale))) {
+  if (!locales.includes(locale)) {
     meta.robots = { index: false, follow: true };
   }
   return meta;

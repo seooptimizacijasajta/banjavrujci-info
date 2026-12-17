@@ -24,8 +24,9 @@ export function buildMeta(opts: {
   locale: Locale;
   image?: string | null;
   type?: "website" | "article";
+  locales?: Locale[];
 }): Metadata {
-  const { title, description, basePath, locale, image, type = "website" } = opts;
+  const { title, description, basePath, locale, image, type = "website", locales } = opts;
   const url = localeUrl(basePath, locale);
   const img = absUrl(image);
   const alt: string[] = (["sr", "en", "de"] as Locale[]).filter((l) => l !== locale).map((l) => OG_LOCALE[l]);
@@ -33,7 +34,7 @@ export function buildMeta(opts: {
     title,
     description,
     metadataBase: new URL(SITE_URL),
-    alternates: { canonical: url, languages: hreflangAlternates(basePath) },
+    alternates: { canonical: url, languages: hreflangAlternates(basePath, locales) },
     openGraph: {
       title, description, url, type,
       siteName: "Banja Vrujci",
@@ -54,11 +55,9 @@ export function localeUrl(basePath: string, locale: Locale): string {
 }
 
 /** hreflang alternates map for a base path (sr/en/de + x-default). */
-export function hreflangAlternates(basePath: string) {
-  return {
-    "sr-RS": localeUrl(basePath, "sr"),
-    en: localeUrl(basePath, "en"),
-    de: localeUrl(basePath, "de"),
-    "x-default": localeUrl(basePath, "sr")
-  };
+export function hreflangAlternates(basePath: string, locales: Locale[] = ["sr", "en", "de"]) {
+  const map: Record<string, string> = {};
+  for (const l of locales) map[l === "sr" ? "sr-RS" : l] = localeUrl(basePath, l);
+  map["x-default"] = localeUrl(basePath, "sr");
+  return map;
 }
