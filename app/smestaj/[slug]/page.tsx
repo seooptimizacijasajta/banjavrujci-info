@@ -30,7 +30,8 @@ function catTitle(cat: string, dict: any) {
 
 function galleryImages(slug: string) {
   const files = (galleryManifest as Record<string, string[]>)[slug] || [];
-  return files.map((f) => `/smestaj/gallery/${slug}/${f}`);
+  // Manifest drži putanje relativne u odnosu na public/smestaj/ (folder ne mora da se zove kao slug).
+  return files.map((f) => encodeURI(`/smestaj/${f}`));
 }
 function waNumber(phone: string) {
   let d = (phone || "").replace(/\D/g, "");

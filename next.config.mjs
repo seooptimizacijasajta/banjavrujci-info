@@ -46,7 +46,11 @@ const nextConfig = {
         permanent: true
       },
       // Stara struktura smeštaja /smestaj/<kategorija>/<slug> -> nova ravna /smestaj/<slug>.
-      { source: '/smestaj/:cat/:slug', destination: '/smestaj/:slug', permanent: true },
+      // (bez tačke u poslednjem delu, da preusmerenje ne hvata fotografije /smestaj/<folder>/<fajl>.jpg)
+      { source: '/smestaj/:cat/:slug([^./]+)', destination: '/smestaj/:slug', permanent: true },
+      // Stare adrese fotografija (/smestaj/gallery/...) -> nova mesta, zbog indeksiranih slika.
+      { source: '/smestaj/gallery/pansion-sa-bazenom/:file', destination: '/smestaj/Vila-i-Brvnara-Petra/:file', permanent: true },
+      { source: '/smestaj/gallery/:slug((?!apartmani-aleksandra|vila-sofija)[^/]+)/:file', destination: '/smestaj/:slug/:file', permanent: true },
       // Engleski smeštaj (zasebna WP instalacija) /english/smestaj/<kat>/<slug> -> /en/smestaj/<slug>.
       { source: '/english/smestaj/:cat/:slug', destination: '/en/smestaj/:slug', permanent: true },
       // Stara /english sekcija -> novi /en prefiks.

@@ -43,3 +43,11 @@ export async function postBodyTranslated(postId: string, locale: Locale): Promis
     .maybeSingle();
   return !!(data?.content && data.content.length >= 200);
 }
+
+/** Jezici na kojima post stvarno postoji (SR uvek, EN/DE samo ako je telo prevedeno). Isto pravilo kao za noindex. */
+export async function allPostLocales(): Promise<(postId: string) => Locale[]> {
+  const supabase = createClient();
+  const { data } = await supabase.from("post_translations").select("post_id,locale,content").in("locale", ["en", "de"]);
+  const done = new Set((data || []).filter((t: any) => t.content && t.content.length >= 200).map((t: any) => `${t.post_id}:${t.locale}`));
+  return (postId) => (["sr", "en", "de"] as Locale[]).filter((l) => l === "sr" || done.has(`${postId}:${l}`));
+}
