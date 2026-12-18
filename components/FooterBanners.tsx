@@ -26,7 +26,8 @@ const PORTALS: { href: string; label: string }[] = [
   { href: "https://www.vrujci.org", label: "vrujci.org" },
   { href: "https://www.banjavrujci.biz", label: "banjavrujci.biz" },
   { href: "https://www.prirodnikamen.org.rs", label: "Prirodni kamen" },
-  { href: "https://www.divcibare.org.rs", label: "Divčibare" }
+  { href: "https://www.divcibare.org.rs", label: "Divčibare" },
+  { href: "https://www.divcibare.org.rs/apartmani-divcibare", label: "Apartmani na Divčibarama" }
 ];
 
 export default function FooterBanners() {
