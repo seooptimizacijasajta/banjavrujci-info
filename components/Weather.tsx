@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { localeHref } from "@/lib/locale-path";
 
 type Locale = "sr" | "en" | "de";
 
@@ -7,9 +8,9 @@ const LAT = 44.2669;
 const LON = 20.0847;
 
 const L = {
-  sr: { title: "Vremenska prognoza", place: "Banja Vrujci", today: "Danas", wind: "Vetar", hum: "Vlažnost", err: "Prognoza trenutno nije dostupna." },
-  en: { title: "Weather forecast", place: "Banja Vrujci", today: "Today", wind: "Wind", hum: "Humidity", err: "Forecast is currently unavailable." },
-  de: { title: "Wettervorhersage", place: "Banja Vrujci", today: "Heute", wind: "Wind", hum: "Luftfeuchtigkeit", err: "Vorhersage derzeit nicht verfügbar." },
+  sr: { title: "Vremenska prognoza", place: "Banja Vrujci", today: "Danas", wind: "Vetar", hum: "Vlažnost", err: "Prognoza trenutno nije dostupna.", detailed: "Detaljna prognoza →" },
+  en: { title: "Weather forecast", place: "Banja Vrujci", today: "Today", wind: "Wind", hum: "Humidity", err: "Forecast is currently unavailable.", detailed: "Detailed forecast →" },
+  de: { title: "Wettervorhersage", place: "Banja Vrujci", today: "Heute", wind: "Wind", hum: "Luftfeuchtigkeit", err: "Vorhersage derzeit nicht verfügbar.", detailed: "Detaillierte Vorhersage →" },
 };
 
 // WMO weather codes -> icon + trilingual description
@@ -100,6 +101,7 @@ export default function Weather({ locale = "sr" }: { locale?: Locale }) {
                 <span>💧 {t.hum} {cur.relative_humidity_2m}%</span>
               </div>
             )}
+            <a href={localeHref("/vremenska-prognoza", locale)} className="mt-3 inline-block text-xs font-semibold text-white/95 underline underline-offset-2 hover:text-white">{t.detailed}</a>
           </div>
           {/* Prognoza 4 dana */}
           <div className="flex-1 grid grid-cols-4 divide-x divide-white/15 bg-white/5">
