@@ -71,6 +71,19 @@ export default async function PageView({ slug }: { slug: string }) {
         </nav>
         <h1 className="text-3xl font-bold">{page.title}</h1>
         {showHeader && <Image src={page.image_url} alt={page.title} width={1200} height={630} priority className="w-full max-h-[420px] object-cover rounded-xl" />}
+
+        {slug === "vremenska-prognoza" && (
+          <div className="rounded-xl overflow-hidden ring-1 ring-slate-200 shadow-sm">
+            <iframe
+              title="Vremenska prognoza Banja Vrujci"
+              src="https://embed.windy.com/embed2.html?lat=44.267&lon=20.085&detailLat=44.267&detailLon=20.085&zoom=10&level=surface&overlay=temp&product=ecmwf&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&detail=true&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1"
+              loading="lazy"
+              className="w-full block"
+              style={{ height: 500, border: 0 }}
+            />
+          </div>
+        )}
+
         {slug === "prijatelji-portala"
           ? <FriendsLinks />
           : (cleanContent && <div className="whitespace-pre-line leading-relaxed text-slate-700">{autoLink(cleanContent, locale, slug)}</div>)}
