@@ -7,9 +7,9 @@ const BANNERS: Banner[] = [
   { src: "/baneri/stan-na-prodaju-vila-sunce-baner.jpg", href: "/nekretnine/stanovi", alt: "Stan na prodaju — Vila Sunce" },
   // Draft — na zahtev vlasnika sklonjeno sa sajta (prodaja jaja); vrati odkomentarisanjem ako zatreba:
   // { src: "/baneri/domacinstvo-lazic-baner1.jpg", href: "https://www.banjavrujci.info/info/privreda/domacinstvo-lazic", alt: "Domaćinstvo Lazić — prodaja domaćih jaja" },
-  { src: "/baneri/banja-vrujci-vauceri.jpg", href: "https://www.banjavrujci.info/banja-vrujci-vauceri", alt: "Banja Vrujci vaučeri" },
-  { src: "/baneri/banja-vrujci-kosenje-dvorista.jpg", href: "https://www.banjavrujci.info/banja-vrujci-odrzavanje-dvorista", alt: "Košenje i uređenje dvorišta Banja Vrujci" },
-  { src: "/baneri/lumi-pocetna.webp", href: "https://www.banjavrujci.info/lumi-profesionalno-pranje-susenje-i-peglanje-vesa", alt: "Lumi — profesionalno pranje, sušenje i peglanje veša" },
+  { src: "/baneri/banja-vrujci-vauceri.jpg", href: "/blog/banja-vrujci-vauceri", alt: "Banja Vrujci vaučeri" },
+  { src: "/baneri/banja-vrujci-kosenje-dvorista.jpg", href: "/blog/banja-vrujci-odrzavanje-dvorista", alt: "Košenje i uređenje dvorišta Banja Vrujci" },
+  { src: "/baneri/lumi-pocetna.webp", href: null, alt: "Lumi — profesionalno pranje, sušenje i peglanje veša" },
   { src: "/baneri/optimizacija_sajta.gif", href: "https://www.optimizacijasajta.org", alt: "Optimizacija sajta" },
   { src: "/baneri/mionica_100x50.png", href: "http://www.mionica.eu", alt: "Mionica" },
   { src: "/baneri/linkovi_logo_100x50.gif.png", href: "http://www.linkovi.in.rs", alt: "Linkovi" }
@@ -18,7 +18,7 @@ const BANNERS: Banner[] = [
 // Linkovi ka mreži naših portala.
 const PORTALS: { href: string; label: string }[] = [
   { href: "https://www.banjavrujci.info", label: "banjavrujci.info" },
-  { href: "https://blog.banjavrujci.info", label: "blog.banjavrujci.info" },
+  { href: "https://www.banjavrujci.info/blog", label: "Blog" },
   { href: "https://www.banja-vrujci.net", label: "banja-vrujci.net" },
   { href: "https://www.banja-vrujci.org", label: "banja-vrujci.org" },
   { href: "https://www.banjavrujci.eu", label: "banjavrujci.eu" },

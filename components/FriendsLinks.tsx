@@ -1,5 +1,4 @@
 const BANNERS = [
-  { href: "http://www.tara-apartmani.com", src: "/baneri/tara-apartmani.jpg", alt: "Tara apartmani" },
   { href: "/", src: "/baneri/banja-vrujci468x60.jpg", alt: "Banja Vrujci" },
   { href: "https://onlinepozivnice.rs/", src: "/baneri/online-pozivnice.webp", alt: "Online pozivnice za rođendane" }
 ];
