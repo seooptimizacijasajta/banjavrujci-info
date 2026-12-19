@@ -19,7 +19,7 @@ const SOCIAL: { label: string; href: string }[] = [
   { label: "X (Twitter)", href: "https://twitter.com/banjavrujci" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/banja-vrujci" },
   { label: "Pinterest", href: "https://www.pinterest.com/banjavrujci/banja-vrujci/" },
-  { label: "YouTube", href: "https://youtube.com/c/BanjavrujciInfoSmestajApartmani" },
+  { label: "YouTube", href: "https://www.youtube.com/@banjavrujci" },
   { label: "Threads", href: "https://www.threads.com/@banja.vrujci" }
 ];
 

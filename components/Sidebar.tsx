@@ -62,6 +62,12 @@ export default async function Sidebar() {
         <a href="https://www.vrujci.org/" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">Banja Vrujci smeštaj</a>
         {" · "}
         <a href="https://www.banjavrujci.biz/" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">Banja Vrujci apartmani</a>
+        {" · "}
+        <a href="https://www.divcibare.org.rs/divcibare-smestaj" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">Divčibare smeštaj</a>
+        {" · "}
+        <a href="https://www.izradasajta.rs" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">Izrada sajtova</a>
+        {" · "}
+        <a href="https://www.izradasajta.rs" target="_blank" rel="noopener noreferrer" className="hover:text-brand hover:underline">Web hosting</a>
       </div>
     </aside>
   );
