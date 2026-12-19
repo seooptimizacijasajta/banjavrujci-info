@@ -1,3 +1,5 @@
+import { blogRedirects } from "./lib/blog-redirects.mjs";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Kompajlacija je uspešna; ne dozvoli da type/lint upozorenja obore produkcijski build.
@@ -42,7 +44,13 @@ const nextConfig = {
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'blog.banjavrujci.info' }],
-        destination: 'https://banjavrujci.info/blog/:path*',
+        destination: 'https://www.banjavrujci.info/blog/:path*',
+        permanent: true
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.blog.banjavrujci.info' }],
+        destination: 'https://www.banjavrujci.info/blog/:path*',
         permanent: true
       },
       // Stara struktura smeštaja /smestaj/<kategorija>/<slug> -> nova ravna /smestaj/<slug>.
@@ -55,7 +63,9 @@ const nextConfig = {
       { source: '/english/smestaj/:cat/:slug', destination: '/en/smestaj/:slug', permanent: true },
       // Stara /english sekcija -> novi /en prefiks.
       { source: '/english', destination: '/en', permanent: true },
-      { source: '/english/:path*', destination: '/en/:path*', permanent: true }
+      { source: '/english/:path*', destination: '/en/:path*', permanent: true },
+      // Stari WP permalinkovi /<slug> -> /blog/<slug> (301), generisani iz baze postova.
+      ...blogRedirects
     ];
   }
 };
