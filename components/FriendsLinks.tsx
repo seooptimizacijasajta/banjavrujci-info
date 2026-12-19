@@ -71,7 +71,7 @@ export default function FriendsLinks() {
 
       <p>{A("http://www.linkovi.in.rs", "Linkovi")} - Katalog kvalitetnih i bezbednih linkova - provereni linkovi iz Srbije i ex-Yu - linkovi.in.rs</p>
 
-      <p>{A("http://www.sremskamitrovica.org", "Sremska Mitrovica")} - Informativni portal Sremske Mitrovice - vesti, mapa, slike, vremenska prognoza</p>
+      <p>{N("Sremska Mitrovica")} - Informativni portal Sremske Mitrovice - vesti, mapa, slike, vremenska prognoza</p>
 
       <p>{A("http://www.raskrsnica.com", "Raskrsnica")} - Raskrsnica linkova</p>
 
