@@ -13,7 +13,7 @@ import { localizeRow, localizeRows } from "@/lib/translations";
 import { localeUrl, buildMeta } from "@/lib/seo";
 import { autoLink } from "@/lib/autolink";
 
-function short(t: string) { return t.replace(/^Banja Vrujci\s*/i, "").replace(/\s*[-–,].*$/, ""); }
+function short(t: string) { const s = (t || "").replace(/^Banja Vrujci\s*/i, "").replace(/\s*[-–,].*$/, "").trim(); return s || (t || "").trim(); }
 
 const GAL_FILTER: Record<string, RegExp> = {
   "bazeni-fotografije": /bazen|akva|jakuzi|most|igrali|vodeni/i,
