@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Card } from "@/components/Card";
 import ListingMap from "@/components/ListingMap";
 import Sidebar from "@/components/Sidebar";
+import SmestajSeo from "@/components/SmestajSeo";
 import { getLocale, getDict, localeHref } from "@/lib/i18n";
 import { localizeRows } from "@/lib/translations";
 import { buildMeta } from "@/lib/seo";
@@ -74,6 +75,7 @@ export default async function Smestaj() {
             </section>
           ))}
         </div>
+        <SmestajSeo locale={locale} />
       </div>
       <Sidebar />
     </div>
