@@ -17,6 +17,11 @@ export default async function Sidebar() {
   const featured = shuffle((list as any[]).filter((l) => l.promo_tier === "featured"));
   const rest = shuffle((list as any[]).filter((l) => l.promo_tier !== "featured"));
   const restTitle = locale === "en" ? "Other accommodation" : locale === "de" ? "Weitere Unterkünfte" : "Ostali smeštaj";
+  const EXTRA_CATS: Record<string, Record<string, string>> = {
+    konaci: { sr: "Konaci", en: "Lodges", de: "Gasthäuser" },
+    "odmor-na-selu": { sr: "Odmor na selu", en: "Rural holiday", de: "Urlaub auf dem Land" },
+  };
+  const catLabel = (c: string) => (t.cats as Record<string, string>)?.[c] ?? EXTRA_CATS[c]?.[locale] ?? EXTRA_CATS[c]?.sr ?? c;
 
   const Item = (l: any) => (
     <Link key={l.slug} href={localeHref(`/smestaj/${l.slug}`, locale)} className="flex gap-3 items-center group">
@@ -25,7 +30,7 @@ export default async function Sidebar() {
       </div>
       <div className="text-sm">
         <div className="font-semibold group-hover:text-brand leading-tight">{l.title}</div>
-        <div className="text-xs text-slate-500 uppercase">{l.category}</div>
+        <div className="text-xs text-slate-500 uppercase">{catLabel(l.category)}</div>
       </div>
     </Link>
   );
