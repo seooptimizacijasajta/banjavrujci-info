@@ -7,6 +7,7 @@ import Sidebar from "@/components/Sidebar";
 import Gallery from "@/components/Gallery";
 import FriendsLinks from "@/components/FriendsLinks";
 import MapEmbed from "@/components/MapEmbed";
+import TrustindexReviews from "@/components/TrustindexReviews";
 import fotoManifest from "@/lib/foto-manifest.json";
 import { getLocale, getDict, localeHref } from "@/lib/i18n";
 import { localizeRow, localizeRows } from "@/lib/translations";
@@ -87,6 +88,8 @@ export default async function PageView({ slug }: { slug: string }) {
         {slug === "prijatelji-portala"
           ? <FriendsLinks />
           : (cleanContent && <div className="whitespace-pre-line leading-relaxed text-slate-700">{autoLink(cleanContent, locale, slug)}</div>)}
+
+        {slug === "utisci" && <TrustindexReviews />}
 
         {slug === "mape" && (
           <MapEmbed
