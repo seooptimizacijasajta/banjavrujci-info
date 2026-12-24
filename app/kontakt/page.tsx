@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Sidebar from "@/components/Sidebar";
 import ContactForm from "@/components/ContactForm";
+import TrustindexReviews from "@/components/TrustindexReviews";
 import { pageMeta } from "@/components/PageView";
 import { getLocale, getDict, localeHref } from "@/lib/i18n";
 
@@ -71,6 +72,8 @@ export default function Kontakt({ searchParams }: { searchParams: { sent?: strin
         </p>
 
         <ContactForm locale={locale} sent={searchParams?.sent === "1"} greska={searchParams?.greska} />
+
+        <TrustindexReviews widgetId="cbfcdfd88bb7465d0f4691b4788" />
       </div>
       <Sidebar />
     </div>
