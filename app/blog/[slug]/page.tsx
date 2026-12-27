@@ -66,6 +66,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "BlogPosting",
         "headline": post.title, "description": post.excerpt || undefined,
+        ...(post.cover_url ? { image: post.cover_url.startsWith("http") ? post.cover_url : `${SITE_URL}${post.cover_url}` } : {}),
         "datePublished": post.published_at, "dateModified": post.published_at,
         "inLanguage": locale, "url": localeUrl(`/blog/${post.slug}`, locale),
         "mainEntityOfPage": localeUrl(`/blog/${post.slug}`, locale),

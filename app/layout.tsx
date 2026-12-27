@@ -103,7 +103,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           "@context": "https://schema.org",
           "@graph": [
             { "@type": "WebSite", "@id": `${SITE_URL}/#website`, "url": SITE_URL, "name": "Banja Vrujci", "inLanguage": locale },
-            { "@type": "Organization", "@id": `${SITE_URL}/#organization`, "name": t.footer.portal, "url": SITE_URL, "email": "info@banjavrujci.info", "telephone": "+381644598778" }
+            { "@type": "Organization", "@id": `${SITE_URL}/#organization`, "name": t.footer.portal, "url": SITE_URL, "email": "info@banjavrujci.info", "telephone": "+381644598778",
+              "logo": { "@type": "ImageObject", "url": `${SITE_URL}/apple-touch-icon.png` },
+              "sameAs": [
+                "https://www.facebook.com/Banja.Vrujci/",
+                "https://www.instagram.com/Banja.Vrujci",
+                "https://www.youtube.com/@banjavrujci",
+                "https://www.tiktok.com/@banjavrujci",
+                "https://twitter.com/banjavrujci",
+                "https://www.linkedin.com/company/banja-vrujci",
+                "https://www.pinterest.com/banjavrujci/banja-vrujci/",
+                "https://www.threads.com/@banja.vrujci"
+              ] }
           ]
         }) }} />
         <Header email={user?.email ?? null} role={role} signOut={signOut} menu={menu} locale={locale} labels={t.auth} />
