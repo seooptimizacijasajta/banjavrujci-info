@@ -1,4 +1,5 @@
 import { revalidateTag, unstable_cache } from "next/cache";
+import { answerFromCopy } from "@/lib/supabase/copy";
 
 /**
  * Javni sadržaj (strane, smeštaj, blog, prevodi) se menja retko, a stranice se otvaraju stalno.
@@ -23,8 +24,8 @@ export const cachedFetch: typeof fetch = async (input, init) => {
   const load = unstable_cache(
     async (): Promise<Saved> => {
       const r = await fetch(url, { ...init, signal: undefined, cache: "no-store" });
-      // Greška servera se ne pamti: izuzetak preskače upis u keš.
-      if (r.status >= 500 || r.status === 429 || r.status === 401 || r.status === 403) throw new Error(`db ${r.status}`);
+      // Pamti se samo pravi odgovor (406 znači "nema takvog reda"). Greška ne sme u keš.
+      if (!r.ok && r.status !== 406) throw new Error(`db ${r.status}`);
       return { status: r.status, body: await r.text(), type: r.headers.get("content-type") || "application/json", range: r.headers.get("content-range") || "" };
     },
     ["db", ...key],
@@ -34,7 +35,9 @@ export const cachedFetch: typeof fetch = async (input, init) => {
   try {
     s = await load();
   } catch {
-    return fetch(input, { ...init, cache: "no-store" });
+    // Baza ne radi ili je ograničena: strana se prikazuje iz rezervne kopije sadržaja.
+    const copy = await answerFromCopy(url, headers).catch(() => null);
+    return copy || fetch(input, { ...init, cache: "no-store" });
   }
   const out = new Headers({ "content-type": s.type });
   if (s.range) out.set("content-range", s.range);

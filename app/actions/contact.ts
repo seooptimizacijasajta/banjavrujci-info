@@ -10,10 +10,10 @@ function esc(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-async function notifyEmail(d: { name: string; email: string; phone: string; subject: string; message: string }) {
-  if (!RESEND_API_KEY) return; // Nema ključa -> preskoči slanje (poruka je već sačuvana u bazi).
+async function notifyEmail(d: { name: string; email: string; phone: string; subject: string; message: string }): Promise<boolean> {
+  if (!RESEND_API_KEY) return false; // Nema ključa -> preskoči slanje (poruka je već sačuvana u bazi).
   try {
-    await fetch("https://api.resend.com/emails", {
+    const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -32,8 +32,10 @@ async function notifyEmail(d: { name: string; email: string; phone: string; subj
         `
       })
     });
+    return r.ok;
   } catch {
     // Slanje mejla nije uspelo, ali je poruka sačuvana u bazi — ne prekidamo tok.
+    return false;
   }
 }
 
@@ -57,8 +59,8 @@ export async function submitContact(formData: FormData) {
   const { error } = await supabase.from("contact_messages").insert({
     name, email, phone: phone || null, subject: subject || null, message
   });
-  if (error) redirect("/kontakt?greska=cuvanje#forma");
-
-  await notifyEmail({ name, email, phone, subject, message });
+  const mailed = await notifyEmail({ name, email, phone, subject, message });
+  // Kad baza ne prima upis, poruka je i dalje stigla ako je mejl poslat.
+  if (error && !mailed) redirect("/kontakt?greska=cuvanje#forma");
   redirect("/kontakt?sent=1#forma");
 }

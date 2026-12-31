@@ -55,8 +55,8 @@ const translatedPosts = unstable_cache(
       auth: { persistSession: false },
       global: { fetch: (u, o) => fetch(u, { ...o, cache: "no-store" }) }
     });
-    const { data, error } = await db.from("post_translations").select("post_id,locale,content").in("locale", ["en", "de"]);
-    if (error) throw new Error(error.message);
+    const { data: live, error } = await db.from("post_translations").select("post_id,locale,content").in("locale", ["en", "de"]);
+    const data = error ? (await import("@/lib/supabase/copy/post_translations.json")).default : live;
     return (data || []).filter((t: any) => t.content && t.content.length >= 200).map((t: any) => `${t.post_id}:${t.locale}`);
   },
   ["translated-posts"],
