@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import Sidebar from "@/components/Sidebar";
+import ImgWatermark from "@/components/ImgWatermark";
 import { getLocale, getDict, localeHref } from "@/lib/i18n";
 import { SITE_URL, localeUrl, buildMeta } from "@/lib/seo";
 import { localizePost, localizePosts, allPostLocales } from "@/lib/post-translations";
@@ -48,9 +49,11 @@ export default async function BlogPost({ params }: { params: { slug: string } })
         </header>
         {post.cover_url && <Image src={post.cover_url} alt={post.title} width={1200} height={630} priority className="w-full max-h-[420px] object-cover rounded-xl" />}
         <div
+          id="bv-post-body"
           className="max-w-none leading-relaxed text-slate-700 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-6 [&_h2]:mb-2 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-5 [&_h3]:mb-2 [&_h4]:font-semibold [&_h4]:mt-4 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_li]:mb-1 [&_a]:text-brand [&_a]:underline [&_img]:rounded-lg [&_img]:my-4 [&_img]:max-w-full [&_img]:h-auto [&_blockquote]:border-l-4 [&_blockquote]:border-brand/40 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-slate-600 [&_blockquote]:my-4 [&_iframe]:w-full [&_iframe]:aspect-video [&_iframe]:rounded-lg [&_iframe]:my-4 [&_strong]:font-semibold"
           dangerouslySetInnerHTML={{ __html: post.content || "" }}
         />
+        <ImgWatermark />
 
         {more && more.length > 0 && (
           <section className="pt-4 border-t border-slate-100">
