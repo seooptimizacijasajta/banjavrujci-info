@@ -1,3 +1,6 @@
+import { unstable_cache } from "next/cache";
+import { createClient as createPlain } from "@supabase/supabase-js";
+import { DB_TAG } from "@/lib/supabase/cached-fetch";
 import { createClient } from "@/lib/supabase/server";
 import type { Locale } from "@/lib/locale-path";
 
@@ -44,10 +47,24 @@ export async function postBodyTranslated(postId: string, locale: Locale): Promis
   return !!(data?.content && data.content.length >= 200);
 }
 
+/** Spisak "id:jezik" stvarno prevedenih članaka. Za ovo se čita ceo tekst svih prevoda (oko 1,6 MB),
+ *  pa se pamti samo gotov spisak, jedan sat ili do sledećeg upisa u bazu. */
+const translatedPosts = unstable_cache(
+  async (): Promise<string[]> => {
+    const db = createPlain(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+      auth: { persistSession: false },
+      global: { fetch: (u, o) => fetch(u, { ...o, cache: "no-store" }) }
+    });
+    const { data, error } = await db.from("post_translations").select("post_id,locale,content").in("locale", ["en", "de"]);
+    if (error) throw new Error(error.message);
+    return (data || []).filter((t: any) => t.content && t.content.length >= 200).map((t: any) => `${t.post_id}:${t.locale}`);
+  },
+  ["translated-posts"],
+  { revalidate: 3600, tags: [DB_TAG] }
+);
+
 /** Jezici na kojima post stvarno postoji (SR uvek, EN/DE samo ako je telo prevedeno). Isto pravilo kao za noindex. */
 export async function allPostLocales(): Promise<(postId: string) => Locale[]> {
-  const supabase = createClient();
-  const { data } = await supabase.from("post_translations").select("post_id,locale,content").in("locale", ["en", "de"]);
-  const done = new Set((data || []).filter((t: any) => t.content && t.content.length >= 200).map((t: any) => `${t.post_id}:${t.locale}`));
+  const done = new Set(await translatedPosts().catch(() => [] as string[]));
   return (postId) => (["sr", "en", "de"] as Locale[]).filter((l) => l === "sr" || done.has(`${postId}:${l}`));
 }
