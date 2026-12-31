@@ -8,7 +8,7 @@ export default function ContactForm({ locale, sent, greska }: { locale: Locale; 
   const errMsg =
     greska === "email" ? L("Unesite ispravan e-mail.", "Please enter a valid e-mail.", "Bitte gültige E-Mail eingeben.")
     : greska === "captcha" ? L("Netačan odgovor na pitanje. Pokušajte ponovo.", "Wrong answer to the question. Please try again.", "Falsche Antwort. Bitte erneut versuchen.")
-    : greska === "cuvanje" ? L("Došlo je do greške. Pokušajte ponovo.", "Something went wrong. Please try again.", "Ein Fehler ist aufgetreten. Bitte erneut versuchen.")
+    : greska === "cuvanje" ? L("Poruka nije poslata. Pišite nam na Viber ili WhatsApp: +381 64 459 87 78.", "Your message was not sent. Please write to us on Viber or WhatsApp: +381 64 459 87 78.", "Ihre Nachricht wurde nicht gesendet. Bitte schreiben Sie uns auf Viber oder WhatsApp: +381 64 459 87 78.")
     : greska ? L("Popunite ime, e-mail i poruku.", "Please fill in name, e-mail and message.", "Bitte Name, E-Mail und Nachricht ausfüllen.")
     : "";
 
